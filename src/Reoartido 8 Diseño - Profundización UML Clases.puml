@@ -1,0 +1,86 @@
+@startuml
+abstract class  Usuario {
+- idUsuario : int
+- nombreCompleto : String
+- email: String
+- contraseña : String
+
++ iniciarSesion(email:String, contraseña:String): boolean
+}
+
+class Estudiante {
+-fechaIngreso : Date
+
++inscribirseCurso(curso:Curso) : Inscripcion
++realizarComentario(clase:Clase, contenido:String): Comentario
+}
+
+class Docente{
+- materia: String
+
++ crearCurso (titulo:String, descripcion:String): Curso
++ subirMaterial (curso:Curso, material:Material): void
+}
+
+class Administrador {
+-Acceso: int
+
++gestionarCuenta(usuario:Usuario): void
++modificarCurso(curso:Curso): void
+}
+
+class Curso {
+    - idCurso : int
+    - titulo : String
+    - descripcion : String
+    - cupoMaximo : int
+
+    + obtenerListadoEstudiantes() : String
+}
+
+class Clase {
+    - idClase : int
+    - titulo : String
+    - fechaPublicacion : Date
+
+    + publicarClase() : void
+}
+
+class Inscripcion {
+    - idInscripcion : int
+    - fechaInscripcion : Date
+    - estado : String
+
+    + confirmarInscripcion() : boolean
+}
+class Material {
+    - idMaterial : int
+    - nombreArchivo : String
+    - tipoMaterial : String
+    - fechaSubida : Date
+
+    + visualizarMaterial() : void
+}
+class Comentario {
+    - idComentario : int
+    - contenido : String
+    - fechaComentario : Date
+
+    + editarComentario(contenido:String) : void
+}
+Administrador "1" -- "0..*" Usuario : gestiona
+Administrador "1" -- "0..*" Curso : administra
+Docente "1" -- "0..*" Curso : crea
+Curso "1" -- "0..*" Clase : incluye
+Estudiante "1" -- "0..*" Inscripcion : realiza
+Curso "1" -- "0..*" Inscripcion : recibe
+Clase "1" -- "0..*" Material : contiene
+Estudiante "1" -- "0..*" Comentario : escribe
+Clase "1" -- "0..*" Comentario : recibe
+Docente "1" -- "0..*" Material : sube
+
+Usuario <|-- Estudiante
+Usuario <|-- Docente
+Usuario <|-- Administrador
+
+@enduml
